@@ -4,7 +4,7 @@ export default function Footer() {
   return (
     <footer id="footer" className="px-4 sm:px-8 pb-6">
       <div className="max-w-7xl mx-auto bg-[#E7DDD0] text-[#241712] rounded-3xl overflow-hidden border border-[#241712]/10">
-        <div className="px-6 sm:px-10 py-14 grid grid-cols-1 md:grid-cols-12 gap-10 border-b border-[#241712]/10">
+        <div className="px-6 sm:px-10 py-14 grid grid-cols-1 md:grid-cols-12 gap-10">
           <div className="md:col-span-5">
             <div className="font-['Syne'] text-2xl font-extrabold tracking-tight text-[#241712]">
               KALA{' '}
@@ -44,13 +44,6 @@ export default function Footer() {
               Roasting Schedule: Selasa &amp; Jumat • @kalaroastery
             </div>
           </div>
-        </div>
-
-        <div className="px-6 sm:px-10 py-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[#241712]/60">
-          <span>© 2026 Kala Roastery. All rights reserved.</span>
-          <span className="font-['Newsreader'] italic text-sm text-[#B85838]">
-            Roasted in small batches
-          </span>
         </div>
       </div>
     </footer>

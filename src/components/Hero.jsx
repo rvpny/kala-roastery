@@ -2,19 +2,16 @@ import { useState } from 'react';
 import { ArrowDownRight, Timer, Thermometer, Droplets } from 'lucide-react';
 import { BREW_METHODS } from '../data/coffeeData';
 
-export default function Hero() {
+export default function Hero({ onNavigate }) {
   const [brewId, setBrewId] = useState(BREW_METHODS[0].id);
   const activeBrew =
     BREW_METHODS.find((b) => b.id === brewId) || BREW_METHODS[0];
 
   return (
-    <section
-      id="brew"
-      className="pt-6 pb-14 sm:pt-8 sm:pb-20 px-4 sm:px-8 max-w-7xl mx-auto"
-    >
+    <section className="py-6 sm:py-8 px-4 sm:px-8 max-w-7xl mx-auto w-full">
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
         {/* Left Large Photo Editorial Bento */}
-        <div className="lg:col-span-7 relative rounded-3xl overflow-hidden min-h-[430px] sm:min-h-[520px] flex flex-col justify-end p-6 sm:p-10 bg-[#241712] shadow-lg">
+        <div className="lg:col-span-7 relative rounded-3xl overflow-hidden min-h-[400px] sm:min-h-[490px] flex flex-col justify-end p-6 sm:p-10 bg-[#241712] shadow-lg">
           <img
             src="https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?auto=format&fit=crop&w=1400&q=85"
             alt="Suasana Kala Roastery Slow Bar"
@@ -42,26 +39,25 @@ export default function Hero() {
             </p>
 
             <div className="flex flex-wrap gap-3">
-              <a
-                href="#menu"
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#F2EAE0] hover:bg-[#E5B88B] text-[#241712] text-xs font-bold transition-colors"
+              <button
+                onClick={() => onNavigate('menu')}
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#F2EAE0] hover:bg-[#E5B88B] text-[#241712] text-xs font-bold transition-colors cursor-pointer"
               >
                 <span>Lihat Menu Seduh</span>
                 <ArrowDownRight className="w-4 h-4" />
-              </a>
-              <a
-                href="#origins"
-                className="px-6 py-3 rounded-full bg-[#F2EAE0]/15 hover:bg-[#F2EAE0]/25 text-[#F2EAE0] text-xs font-semibold backdrop-blur-xs transition-colors"
+              </button>
+              <button
+                onClick={() => onNavigate('origins')}
+                className="px-6 py-3 rounded-full bg-[#F2EAE0]/15 hover:bg-[#F2EAE0]/25 text-[#F2EAE0] text-xs font-semibold backdrop-blur-xs transition-colors cursor-pointer"
               >
                 Jelajahi Biji Kopi
-              </a>
+              </button>
             </div>
           </div>
         </div>
 
         {/* Right Column: Interactive Brew Recipe Widget + Roasting Tile */}
         <div className="lg:col-span-5 flex flex-col gap-5">
-          {/* Interactive Brew Guide Bento */}
           <div className="flex-1 bg-[#FAF6F0] rounded-3xl p-6 sm:p-7 border border-[#241712]/10 flex flex-col justify-between shadow-xs">
             <div>
               <div className="flex items-center justify-between gap-2 mb-4">
@@ -77,7 +73,6 @@ export default function Hero() {
                 Pilih Metode Seduh
               </h2>
 
-              {/* Method Switcher Pills */}
               <div className="flex flex-wrap gap-2 mb-6">
                 {BREW_METHODS.map((method) => {
                   const active = method.id === activeBrew.id;
@@ -136,7 +131,6 @@ export default function Hero() {
             </div>
           </div>
 
-          {/* Warm Terracotta Roast Tile */}
           <div className="bg-[#B85838] text-[#F2EAE0] rounded-3xl p-6 flex items-center justify-between gap-4 shadow-md">
             <div>
               <div className="text-[11px] uppercase tracking-[0.2em] text-[#F2EAE0]/80 font-semibold mb-1">
@@ -146,12 +140,12 @@ export default function Hero() {
                 Setiap Sabtu • 10:00 WIB
               </div>
             </div>
-            <a
-              href="#slowbar"
-              className="px-4 py-2.5 rounded-full bg-[#F2EAE0] hover:bg-[#241712] text-[#241712] hover:text-[#F2EAE0] text-xs font-bold shrink-0 transition-colors"
+            <button
+              onClick={() => onNavigate('slowbar')}
+              className="px-4 py-2.5 rounded-full bg-[#F2EAE0] hover:bg-[#241712] text-[#241712] hover:text-[#F2EAE0] text-xs font-bold shrink-0 transition-colors cursor-pointer"
             >
               Daftar
-            </a>
+            </button>
           </div>
         </div>
       </div>

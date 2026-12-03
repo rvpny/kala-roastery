@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import OriginExplorer from './components/OriginExplorer';
@@ -6,16 +7,21 @@ import SlowBarSection from './components/SlowBarSection';
 import Footer from './components/Footer';
 
 export default function App() {
+  const [activeView, setActiveView] = useState('brew');
+
   return (
-    <div className="min-h-screen bg-[#F2EAE0] text-[#241712] overflow-x-clip">
-      <Navbar />
-      <main>
-        <Hero />
-        <OriginExplorer />
-        <CoffeeMenuBoard />
-        <SlowBarSection />
+    <div className="min-h-dvh bg-[#F2EAE0] text-[#241712] flex flex-col overflow-x-clip">
+      <Navbar activeView={activeView} onSelectView={setActiveView} />
+      <main className="flex-1 flex items-center justify-center py-4">
+        {activeView === 'brew' && <Hero onNavigate={setActiveView} />}
+        {activeView === 'origins' && <OriginExplorer />}
+        {activeView === 'menu' && <CoffeeMenuBoard />}
+        {activeView === 'slowbar' && <SlowBarSection />}
+        {activeView === 'store' && <Footer />}
       </main>
-      <Footer />
+      <footer className="shrink-0 py-3.5 px-6 text-center text-[11px] text-[#241712]/55">
+        © 2026 Kala Roastery. All rights reserved.
+      </footer>
     </div>
   );
 }
