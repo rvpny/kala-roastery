@@ -1,0 +1,16 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Syne", sans-serif;
+  --font-editorial: "Newsreader", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+}
+
+@layer base {
+  html, body {
+    font-family: var(--font-sans);
+    background-color: #F2EAE0;
+    color: #241712;
+    overflow-x: clip;
+  }
+}
