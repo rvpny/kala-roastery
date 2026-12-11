@@ -58,9 +58,22 @@ export default function App() {
   }, [reservations]);
 
   useEffect(() => {
+    if (!toastMsg) return;
+    const timer = setTimeout(() => setToastMsg(''), 3500);
+    return () => clearTimeout(timer);
+  }, [toastMsg]);
+
+  useEffect(() => {
     if (adminMode) return;
     const ids = ['brew', 'origins', 'menu', 'katalog', 'slowbar', 'footer'];
     const handleScroll = () => {
+      if (
+        window.innerHeight + window.scrollY >=
+        document.documentElement.scrollHeight - 40
+      ) {
+        setActiveSection('footer');
+        return;
+      }
       const y = window.scrollY + 180;
       for (let i = ids.length - 1; i >= 0; i--) {
         const el = document.getElementById(ids[i]);
