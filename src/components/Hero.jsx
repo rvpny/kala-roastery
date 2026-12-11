@@ -8,7 +8,10 @@ export default function Hero({ onNavigate }) {
     BREW_METHODS.find((b) => b.id === brewId) || BREW_METHODS[0];
 
   return (
-    <section className="py-6 sm:py-8 px-4 sm:px-8 max-w-7xl mx-auto w-full">
+    <section
+      id="brew"
+      className="py-6 sm:py-8 px-4 sm:px-8 max-w-7xl mx-auto w-full scroll-mt-24"
+    >
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
         {/* Left Large Photo Editorial Bento */}
         <div className="lg:col-span-7 relative rounded-3xl overflow-hidden min-h-[400px] sm:min-h-[490px] flex flex-col justify-end p-6 sm:p-10 bg-[#241712] shadow-lg">
@@ -21,7 +24,7 @@ export default function Hero({ onNavigate }) {
 
           <div className="relative z-10 max-w-xl">
             <span className="inline-block px-3.5 py-1 rounded-full bg-[#B85838] text-[#F2EAE0] text-[11px] font-semibold uppercase tracking-[0.18em] mb-4">
-              Micro-Roastery &amp; Slow Bar
+              Micro-Roastery &amp; Slow Bar • Paket Pro Preview
             </span>
 
             <h1 className="font-['Syne'] text-3xl sm:text-5xl font-extrabold text-[#F2EAE0] leading-[1.06] mb-4">
@@ -34,23 +37,23 @@ export default function Hero({ onNavigate }) {
 
             <p className="text-sm text-[#F2EAE0]/80 leading-relaxed mb-6">
               Setiap minggu kami menyangrai biji arabika dalam jumlah kecil dari
-              dataran tinggi Gayo, Flores, dan Toraja untuk diseduh langsung di
-              meja slow bar.
+              dataran tinggi Gayo, Flores, dan Toraja. Jelajahi resep, pesan biji
+              segar dengan ongkir &amp; payment gateway simulasi, atau reservasi meja.
             </p>
 
             <div className="flex flex-wrap gap-3">
               <button
-                onClick={() => onNavigate('menu')}
+                onClick={() => onNavigate('katalog')}
                 className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#F2EAE0] hover:bg-[#E5B88B] text-[#241712] text-xs font-bold transition-colors cursor-pointer"
               >
-                <span>Lihat Menu Seduh</span>
+                <span>Belanja Katalog Kopi</span>
                 <ArrowDownRight className="w-4 h-4" />
               </button>
               <button
                 onClick={() => onNavigate('origins')}
                 className="px-6 py-3 rounded-full bg-[#F2EAE0]/15 hover:bg-[#F2EAE0]/25 text-[#F2EAE0] text-xs font-semibold backdrop-blur-xs transition-colors cursor-pointer"
               >
-                Jelajahi Biji Kopi
+                Jelajahi Single Origin
               </button>
             </div>
           </div>

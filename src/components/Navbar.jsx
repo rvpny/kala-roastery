@@ -1,15 +1,23 @@
 import { useState, useEffect } from 'react';
-import { Menu, X, Calendar } from 'lucide-react';
+import {
+  Menu,
+  X,
+  Calendar,
+  ShoppingBag,
+  LayoutDashboard,
+  Bell,
+} from 'lucide-react';
 
 const LINKS = [
   { id: 'brew', label: 'Panduan Seduh' },
   { id: 'origins', label: 'Single Origin' },
   { id: 'menu', label: 'Menu Kedai' },
+  { id: 'katalog', label: 'Katalog' },
   { id: 'slowbar', label: 'Slow Bar' },
-  { id: 'store', label: 'Kedai' },
+  { id: 'footer', label: 'Kedai' },
 ];
 
-function DripperLogo({ className = 'w-8 h-8' }) {
+export function DripperLogo({ className = 'w-8 h-8' }) {
   return (
     <svg
       viewBox="0 0 40 40"
@@ -26,7 +34,15 @@ function DripperLogo({ className = 'w-8 h-8' }) {
   );
 }
 
-export default function Navbar({ activeView, onSelectView }) {
+export default function Navbar({
+  activeSection,
+  onScrollTo,
+  cartCount,
+  onOpenCart,
+  onOpenAdmin,
+  latestOrder,
+  onOpenTracker,
+}) {
   const [sidebarOpen, setSidebarOpen] = useState(false);
 
   useEffect(() => {
@@ -37,19 +53,18 @@ export default function Navbar({ activeView, onSelectView }) {
   }, [sidebarOpen]);
 
   const handleNav = (id) => {
-    onSelectView(id);
+    onScrollTo(id);
     setSidebarOpen(false);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   return (
     <>
       <header className="sticky top-0 z-40 px-4 sm:px-8 pt-3.5">
-        <div className="max-w-7xl mx-auto flex items-center justify-between gap-4">
+        <div className="max-w-7xl mx-auto flex items-center justify-between gap-3">
           {/* Left Island: Brand Mark */}
           <button
             onClick={() => handleNav('brew')}
-            className="inline-flex items-center gap-2.5 px-4 py-2 rounded-2xl bg-[#FAF6F0]/85 backdrop-blur-md border border-[#241712]/10 shadow-xs cursor-pointer"
+            className="inline-flex items-center gap-2.5 px-4 py-2 rounded-2xl bg-[#FAF6F0]/90 backdrop-blur-md border border-[#241712]/10 shadow-xs cursor-pointer shrink-0"
           >
             <DripperLogo className="w-8 h-8" />
             <span className="font-['Syne'] text-lg font-extrabold tracking-tight text-[#241712]">
@@ -57,16 +72,16 @@ export default function Navbar({ activeView, onSelectView }) {
             </span>
           </button>
 
-          {/* Desktop Right Island: 5 Links + Slow Bar Button */}
-          <div className="hidden md:flex items-center gap-6 px-5 py-2 rounded-2xl bg-[#FAF6F0]/85 backdrop-blur-md border border-[#241712]/10 shadow-xs">
-            <nav className="flex items-center gap-6">
+          {/* Desktop Right Island */}
+          <div className="hidden lg:flex items-center gap-5 px-5 py-2 rounded-2xl bg-[#FAF6F0]/90 backdrop-blur-md border border-[#241712]/10 shadow-xs">
+            <nav className="flex items-center gap-5">
               {LINKS.map((item) => {
-                const isActive = activeView === item.id;
+                const isActive = activeSection === item.id;
                 return (
                   <button
                     key={item.id}
                     onClick={() => handleNav(item.id)}
-                    className={`relative py-1 text-xs font-semibold transition-colors cursor-pointer ${
+                    className={`relative py-1 text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap ${
                       isActive
                         ? 'text-[#B85838]'
                         : 'text-[#241712]/70 hover:text-[#B85838]'
@@ -75,7 +90,9 @@ export default function Navbar({ activeView, onSelectView }) {
                     {item.label}
                     <span
                       className={`absolute left-0 right-0 -bottom-0.5 h-0.5 rounded-full bg-[#B85838] transition-all duration-300 ${
-                        isActive ? 'opacity-100 scale-x-100' : 'opacity-0 scale-x-0'
+                        isActive
+                          ? 'opacity-100 scale-x-100'
+                          : 'opacity-0 scale-x-0'
                       }`}
                     />
                   </button>
@@ -83,29 +100,65 @@ export default function Navbar({ activeView, onSelectView }) {
               })}
             </nav>
 
-            <button
-              onClick={() => handleNav('slowbar')}
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#241712] hover:bg-[#B85838] text-[#F2EAE0] text-xs font-semibold transition-colors cursor-pointer"
-            >
-              <Calendar className="w-3.5 h-3.5" />
-              <span>Reservasi Kursi</span>
-            </button>
+            <div className="h-5 w-px bg-[#241712]/15" />
+
+            <div className="flex items-center gap-2">
+              {latestOrder && (
+                <button
+                  onClick={onOpenTracker}
+                  title="Lihat Status Transaksi"
+                  className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-[#4D644B]/12 hover:bg-[#4D644B]/20 text-[#3B4F39] text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap"
+                >
+                  <Bell className="w-3.5 h-3.5" />
+                  <span>{latestOrder.status}</span>
+                </button>
+              )}
+
+              <button
+                onClick={onOpenAdmin}
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-[#241712]/15 bg-[#F2EAE0] hover:bg-[#E7DDD0] text-[#241712] text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap"
+              >
+                <LayoutDashboard className="w-3.5 h-3.5 text-[#B85838]" />
+                <span>Panel Admin</span>
+              </button>
+
+              <button
+                onClick={onOpenCart}
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#B85838] hover:bg-[#241712] text-[#F2EAE0] text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap"
+              >
+                <ShoppingBag className="w-3.5 h-3.5" />
+                <span>Keranjang</span>
+                <span className="px-1.5 py-0.5 rounded-full bg-[#F2EAE0] text-[#241712] text-[10px] font-bold">
+                  {cartCount}
+                </span>
+              </button>
+            </div>
           </div>
 
-          {/* Mobile Hamburger Pill */}
-          <button
-            onClick={() => setSidebarOpen(true)}
-            aria-label="Buka sidebar navigasi"
-            className="md:hidden p-2.5 rounded-2xl bg-[#FAF6F0]/85 backdrop-blur-md border border-[#241712]/10 text-[#241712] cursor-pointer"
-          >
-            <Menu className="w-5 h-5" />
-          </button>
+          {/* Mobile Actions */}
+          <div className="flex lg:hidden items-center gap-2">
+            <button
+              onClick={onOpenCart}
+              aria-label="Buka keranjang belanja"
+              className="inline-flex items-center gap-1.5 px-3 py-2.5 rounded-2xl bg-[#B85838] text-[#F2EAE0] text-xs font-bold shadow-xs cursor-pointer"
+            >
+              <ShoppingBag className="w-4 h-4" />
+              <span>{cartCount}</span>
+            </button>
+            <button
+              onClick={() => setSidebarOpen(true)}
+              aria-label="Buka sidebar navigasi"
+              className="p-2.5 rounded-2xl bg-[#FAF6F0]/90 backdrop-blur-md border border-[#241712]/10 text-[#241712] cursor-pointer"
+            >
+              <Menu className="w-5 h-5" />
+            </button>
+          </div>
         </div>
       </header>
 
       {/* Mobile Dark Espresso Slide-Out Sidebar */}
       <div
-        className={`fixed inset-0 z-50 md:hidden transition-opacity duration-300 ${
+        className={`fixed inset-0 z-50 lg:hidden transition-opacity duration-300 ${
           sidebarOpen
             ? 'opacity-100 pointer-events-auto'
             : 'opacity-0 pointer-events-none'
@@ -140,7 +193,7 @@ export default function Navbar({ activeView, onSelectView }) {
 
             <nav className="mt-6 flex flex-col gap-2">
               {LINKS.map((item) => {
-                const isActive = activeView === item.id;
+                const isActive = activeSection === item.id;
                 return (
                   <button
                     key={item.id}
@@ -161,7 +214,17 @@ export default function Navbar({ activeView, onSelectView }) {
             </nav>
           </div>
 
-          <div className="pt-5 border-t border-[#F2EAE0]/12 space-y-3">
+          <div className="pt-5 border-t border-[#F2EAE0]/12 space-y-2.5">
+            <button
+              onClick={() => {
+                setSidebarOpen(false);
+                onOpenAdmin();
+              }}
+              className="w-full py-3 rounded-full bg-[#FAF6F0] text-[#241712] text-xs font-bold flex items-center justify-center gap-2 cursor-pointer"
+            >
+              <LayoutDashboard className="w-4 h-4 text-[#B85838]" />
+              <span>Panel Admin (CMS)</span>
+            </button>
             <button
               onClick={() => handleNav('slowbar')}
               className="w-full py-3 rounded-full bg-[#B85838] text-[#F2EAE0] text-xs font-semibold flex items-center justify-center gap-2 cursor-pointer"
@@ -169,9 +232,6 @@ export default function Navbar({ activeView, onSelectView }) {
               <Calendar className="w-4 h-4" />
               <span>Reservasi Kursi Slow Bar</span>
             </button>
-            <p className="text-[11px] text-center text-[#F2EAE0]/50">
-              Buka Setiap Hari • 07:00 – 22:00
-            </p>
           </div>
         </aside>
       </div>

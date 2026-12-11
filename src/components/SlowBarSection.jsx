@@ -2,9 +2,13 @@ import { useState } from 'react';
 import { Calendar, CheckCircle2, Sparkles } from 'lucide-react';
 import { ROAST_SCHEDULE } from '../data/coffeeData';
 
-const SESSIONS = ['09:00 • Morning Pour', '14:00 • Afternoon Cupping', '19:00 • Evening Slow Bar'];
+const SESSIONS = [
+  '09:00 • Morning Pour',
+  '14:00 • Afternoon Cupping',
+  '19:00 • Evening Slow Bar',
+];
 
-export default function SlowBarSection() {
+export default function SlowBarSection({ onReserve }) {
   const [selectedSession, setSelectedSession] = useState(SESSIONS[0]);
   const [name, setName] = useState('');
   const [guests, setGuests] = useState('2 Kursi');
@@ -12,16 +16,24 @@ export default function SlowBarSection() {
 
   const handleSubmit = (e) => {
     e.preventDefault();
+    if (onReserve) {
+      onReserve({
+        id: 'RSV-' + String(Date.now()).slice(-4),
+        name: name || 'Tamu',
+        guests,
+        session: selectedSession,
+        createdAt: 'Baru saja',
+      });
+    }
     setBooked(true);
   };
 
   return (
     <section
       id="slowbar"
-      className="py-12 sm:py-16 px-4 sm:px-8 max-w-7xl mx-auto"
+      className="py-12 sm:py-16 px-4 sm:px-8 max-w-7xl mx-auto scroll-mt-24"
     >
       <div className="bg-[#4D644B] text-[#F2EAE0] rounded-3xl p-6 sm:p-10 lg:p-12 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center shadow-lg">
-        {/* Left Roasting Schedule Info */}
         <div className="lg:col-span-6 space-y-5">
           <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#F2EAE0]/15 text-[#F2EAE0] text-xs font-semibold">
             <Sparkles className="w-3.5 h-3.5 text-[#E5B88B]" />
@@ -53,7 +65,6 @@ export default function SlowBarSection() {
           </div>
         </div>
 
-        {/* Right Inline Slow Bar Booking Card */}
         <div className="lg:col-span-6 bg-[#FAF6F0] text-[#241712] rounded-3xl p-6 sm:p-8 shadow-md">
           {booked ? (
             <div className="py-8 text-center">
@@ -65,7 +76,7 @@ export default function SlowBarSection() {
               </h3>
               <p className="text-sm text-[#241712]/70 mb-6">
                 Atas nama <strong>{name || 'Tamu'}</strong> ({guests}) pada sesi{' '}
-                <strong>{selectedSession}</strong>. Sampai bertemu di meja seduh.
+                <strong>{selectedSession}</strong>. Tercatat juga di Panel Admin.
               </p>
               <button
                 onClick={() => {
